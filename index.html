@@ -1,0 +1,567 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>My Hobbies & Passions</title>
+    <style>
+        /* --- GAMING AESTHETIC VARIABLES & RESET --- */
+        /* --- BACK TO TOP HUD BUTTON --- */
+        .back-to-top-btn {
+            position: fixed;
+            bottom: 2rem;
+            right: 2rem;
+            background: rgba(18, 20, 32, 0.85);
+            border: 2px solid var(--neon-cyan);
+            color: #fff;
+            width: 55px;
+            height: 55px;
+            border-radius: 50%;
+            cursor: pointer;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+            z-index: 999;
+            box-shadow: 0 0 15px rgba(0, 242, 254, 0.3);
+            transition: all 0.3s ease;
+        }
+
+        .back-to-top-btn .arrow {
+            font-size: 0.9rem;
+            color: var(--neon-cyan);
+            transition: transform 0.3s ease;
+        }
+
+        .back-to-top-btn .hud-text {
+            font-size: 0.6rem;
+            font-weight: bold;
+            letter-spacing: 1px;
+            margin-top: -2px;
+            color: var(--text-muted);
+        }
+
+        /* Hover animation effects */
+        .back-to-top-btn:hover {
+            background: var(--neon-cyan);
+            color: var(--bg-dark);
+            box-shadow: 0 0 25px var(--neon-cyan);
+            transform: translateY(-5px);
+        }
+
+        .back-to-top-btn:hover .arrow {
+            color: var(--bg-dark);
+            transform: translateY(-2px);
+        }
+
+        .back-to-top-btn:hover .hud-text {
+            color: var(--bg-dark);
+        }
+
+        /* Responsive placement for smaller mobile screens */
+        @media (max-width: 600px) {
+            .back-to-top-btn {
+                bottom: 1.5rem;
+                right: 1.5rem;
+                width: 48px;
+                height: 48px;
+            }
+        }
+        :root {
+            --bg-dark: #0a0b10;
+            --bg-card: #121420;
+            --neon-cyan: #00f2fe;
+            --neon-magenta: #fe019a;
+            --text-main: #f0f4f8;
+            --text-muted: #8a99ad;
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+        }
+
+        body {
+            background-color: var(--bg-dark);
+            color: var(--text-main);
+            overflow-x: hidden;
+            line-height: 1.6;
+        }
+
+        /* --- NAVBAR --- */
+        header {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            background: rgba(10, 11, 16, 0.9);
+            backdrop-filter: blur(10px);
+            border-bottom: 2px solid var(--neon-cyan);
+            z-index: 100;
+        }
+
+        .nav-container {
+            max-width: 1200px;
+            margin: 0 auto;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 1rem 2rem;
+        }
+
+        .logo {
+            font-size: 1.5rem;
+            font-weight: bold;
+            text-transform: uppercase;
+            letter-spacing: 2px;
+            color: #fff;
+            text-shadow: 0 0 10px var(--neon-cyan);
+        }
+
+        .nav-links {
+            display: flex;
+            list-style: none;
+            gap: 2rem;
+        }
+
+        .nav-links a {
+            color: var(--text-main);
+            text-decoration: none;
+            text-transform: uppercase;
+            font-size: 0.9rem;
+            letter-spacing: 1px;
+            transition: 0.3s;
+        }
+
+        .nav-links a:hover {
+            color: var(--neon-magenta);
+            text-shadow: 0 0 8px var(--neon-magenta);
+        }
+
+        /* --- HERO SECTION --- */
+        .hero {
+            height: 100vh;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+            text-align: center;
+            background: radial-gradient(circle at center, #1a1c2e 0%, var(--bg-dark) 70%);
+            padding: 0 1rem;
+            position: relative;
+        }
+
+        .hero::before {
+            content: '';
+            position: absolute;
+            bottom: 0;
+            width: 100%;
+            height: 100px;
+            background: linear-gradient(to top, var(--bg-dark), transparent);
+        }
+
+        .hero h1 {
+            font-size: 4rem;
+            text-transform: uppercase;
+            letter-spacing: 4px;
+            margin-bottom: 1rem;
+            color: #fff;
+            text-shadow: 0 0 20px var(--neon-cyan), 0 0 40px var(--neon-magenta);
+        }
+
+        .hero p {
+            font-size: 1.2rem;
+            color: var(--text-muted);
+            max-width: 600px;
+            margin-bottom: 2rem;
+        }
+
+        .glitch-btn {
+            background: transparent;
+            color: #fff;
+            padding: 0.8rem 2rem;
+            font-size: 1rem;
+            text-transform: uppercase;
+            font-weight: bold;
+            border: 2px solid var(--neon-cyan);
+            cursor: pointer;
+            position: relative;
+            transition: 0.3s;
+            box-shadow: 0 0 15px rgba(0, 242, 254, 0.4);
+        }
+
+        .glitch-btn:hover {
+            background: var(--neon-cyan);
+            color: var(--bg-dark);
+            box-shadow: 0 0 25px var(--neon-cyan);
+        }
+
+        /* --- HOBBY SECTIONS --- */
+        .section {
+            padding: 8rem 2rem 4rem 2rem;
+            max-width: 1200px;
+            margin: 0 auto;
+        }
+
+        .section-title {
+            font-size: 2.5rem;
+            text-transform: uppercase;
+            margin-bottom: 3rem;
+            position: relative;
+            display: inline-block;
+        }
+
+        .section-title::after {
+            content: '';
+            position: absolute;
+            bottom: -10px;
+            left: 0;
+            width: 50%;
+            height: 4px;
+            background: var(--neon-magenta);
+            box-shadow: 0 0 10px var(--neon-magenta);
+        }
+
+        /* Grid Layout for content */
+        .grid-layout {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 4rem;
+            align-items: center;
+        }
+
+        @media (max-width: 768px) {
+            .grid-layout {
+                grid-template-columns: 1fr;
+                gap: 2rem;
+            }
+            .hero h1 { font-size: 2.5rem; }
+        }
+
+        .content-box h3 {
+            font-size: 1.8rem;
+            margin-bottom: 1rem;
+            color: var(--neon-cyan);
+        }
+
+        .content-box p {
+            color: var(--text-muted);
+            margin-bottom: 1.5rem;
+            font-size: 1.05rem;
+        }
+
+        /* Media Containers */
+        .media-container {
+            background: var(--bg-card);
+            border: 2px solid #222538;
+            border-radius: 8px;
+            padding: 10px;
+            box-shadow: 0 10px 30px rgba(0,0,0,0.5);
+            position: relative;
+            overflow: hidden;
+        }
+
+        .media-container::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 4px;
+            height: 100%;
+            background: var(--neon-cyan);
+        }
+
+        .media-placeholder {
+            width: 100%;
+            height: 300px;
+            background: #191b28;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            color: #4a5568;
+            border-radius: 4px;
+            object-fit: cover;
+        }
+
+        video.media-placeholder {
+            object-fit: cover;
+        }
+
+        /* Custom Accent for Programming section */
+        #programmer .section-title::after {
+            background: var(--neon-cyan);
+            box-shadow: 0 0 10px var(--neon-cyan);
+        }
+        #programmer .media-container::before {
+            background: var(--neon-magenta);
+        }
+        #programmer .content-box h3 {
+            color: var(--neon-magenta);
+        }
+
+        /* --- FOOTER --- */
+        footer {
+            text-align: center;
+            padding: 3rem;
+            margin-top: 4rem;
+            border-top: 1px solid #1a1c2e;
+            color: var(--text-muted);
+            font-size: 0.9rem;
+        }
+        /* --- SCROLL DOWN HUD BUTTON --- */
+        .scroll-down-btn {
+            position: fixed;
+            bottom: 6rem; /* Placed exactly above the Top button */
+            right: 2rem;
+            background: rgba(18, 20, 32, 0.85);
+            border: 2px solid var(--neon-magenta);
+            color: #fff;
+            width: 55px;
+            height: 55px;
+            border-radius: 50%;
+            cursor: pointer;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+            z-index: 999;
+            box-shadow: 0 0 15px rgba(254, 1, 154, 0.3);
+            transition: all 0.3s ease;
+        }
+
+        .scroll-down-btn .arrow {
+            font-size: 0.9rem;
+            color: var(--neon-magenta);
+            transition: transform 0.3s ease;
+            margin-top: -2px;
+        }
+
+        .scroll-down-btn .hud-text {
+            font-size: 0.6rem;
+            font-weight: bold;
+            letter-spacing: 1px;
+            color: var(--text-muted);
+        }
+
+        /* Hover animation effects */
+        .scroll-down-btn:hover {
+            background: var(--neon-magenta);
+            color: var(--bg-dark);
+            box-shadow: 0 0 25px var(--neon-magenta);
+            transform: translateY(5px); /* Moves down slightly on hover */
+        }
+
+        .scroll-down-btn:hover .arrow {
+            color: var(--bg-dark);
+            transform: translateY(2px);
+        }
+
+        .scroll-down-btn:hover .hud-text {
+            color: var(--bg-dark);
+        }
+
+        /* Responsive placement for smaller mobile screens */
+        @media (max-width: 600px) {
+            .scroll-down-btn {
+                bottom: 5rem;
+                right: 1.5rem;
+                width: 48px;
+                height: 48px;
+            }
+        }
+        /* --- UPDATED FOOTER & SOCIALS --- */
+        footer {
+            padding: 4rem 2rem 3rem 2rem;
+            margin-top: 6rem;
+            border-top: 2px solid #121420;
+            background: linear-gradient(to top, #06070a, var(--bg-dark));
+        }
+
+        .footer-content {
+            max-width: 1200px;
+            margin: 0 auto;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            gap: 2.5rem;
+        }
+
+        .social-container {
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            gap: 1rem;
+        }
+
+        .social-header {
+            font-size: 0.8rem;
+            text-transform: uppercase;
+            letter-spacing: 3px;
+            color: var(--text-muted);
+            font-weight: bold;
+        }
+
+        .social-links {
+            display: flex;
+            gap: 1.5rem;
+            flex-wrap: wrap;
+            justify-content: center;
+        }
+
+        .social-item {
+            color: var(--text-main);
+            text-decoration: none;
+            text-transform: uppercase;
+            font-size: 0.9rem;
+            letter-spacing: 1px;
+            font-weight: 500;
+            transition: all 0.3s ease;
+            display: flex;
+            align-items: center;
+        }
+
+        .social-item .bracket {
+            color: #222538;
+            margin: 0 5px;
+            transition: color 0.3s ease;
+        }
+
+        /* Neon trigger states on hover */
+        .social-item:hover {
+            color: var(--neon-cyan);
+            text-shadow: 0 0 10px var(--neon-cyan);
+        }
+
+        .social-item:hover .bracket {
+            color: var(--neon-magenta);
+            text-shadow: 0 0 5px var(--neon-magenta);
+        }
+
+        .copyright {
+            color: #4a5568;
+            font-size: 0.8rem;
+            letter-spacing: 1px;
+        }
+
+        @media (max-width: 600px) {
+            .social-links {
+                gap: 1rem;
+            }
+        }
+    </style>
+</head>
+<body>
+
+    <!-- NAVBAR -->
+    <header>
+        <div class="nav-container">
+            <div class="logo">Nexus //</div>
+            <nav>
+                <ul class="nav-links">
+                    <li><a href="#gamer">GAMER</a></li>
+                    <li><a href="#programmer">PROGRAMMER</a></li>
+                    <li><a href="#animation">ANIMATIONS</a></li>
+                </ul>
+            </nav>
+        </div>
+    </header>
+
+    <!-- HERO SECTION -->
+    <section class="hero">
+        <h1>Welcome to My World</h1>
+        <p>A digital showcase where gaming culture, clean code, and motion graphics collide into interactive art.</p>
+        <button class="glitch-btn" onclick="document.getElementById('gamer').scrollIntoView({behavior: 'smooth'})">Explore Core</button>
+    </section>
+    <!-- SCROLL DOWN BUTTON -->
+    <button class="scroll-down-btn" onclick="window.scrollTo({top: document.body.scrollHeight, behavior: 'smooth'})" aria-label="Scroll to bottom">
+        <span class="hud-text">BTM</span>
+        <span class="arrow">▼</span>
+    </button>
+
+    <!-- HOBBY 1: GAMER -->
+    <section id="gamer" class="section">
+        <h2 class="section-title">01 // Gamer</h2>
+        <div class="grid-layout">
+            <div class="content-box">
+                <h3>Immersive Universes & Competitive Play</h3>
+                <p>Gaming isn't just a pastime; it's an exploration of interactive storytelling and fast-paced mechanics. From high-stakes competitive esports to deeply rich open-world RPGs, I dissect level designs and user interfaces while enjoying the thrill of the win.</p>
+                <p><strong>Preferred Genres:</strong> Tactical Shooters, Action RPGs, Sandboxes.</p>
+            </div>
+            <div class="media-container">
+                <!-- Replace the src URL below with your own gaming screenshot image path -->
+                <img src="https://images.unsplash.com/photo-1542751371-adc38448a05e?auto=format&fit=crop&w=600&q=80" alt="Gaming Setup" class="media-placeholder">
+            </div>
+        </div>
+    </section>
+
+    <!-- HOBBY 2: PROGRAMMER -->
+    <section id="programmer" class="section">
+        <h2 class="section-title">02 // Programmer</h2>
+        <div class="grid-layout">
+            <div class="media-container">
+                <!-- Replace the src URL below with your own coding project image path -->
+                <img src="coding.webp" alt="Coding on Monitor" class="media-placeholder">
+            </div>
+            <div class="content-box">
+                <h3>Turning Logic Into Reality</h3>
+                <p>Programming is my creative outlet for building tools, games, and responsive web spaces. I love breaking down complex systems into structured, logical, and optimized code templates. Messy syntax doesn't stand a chance.</p>
+                <p><strong>Stack Focus:</strong> Front-end web tech, lightweight engines, game logic scripts.</p>
+            </div>
+        </div>
+    </section>
+
+    <!-- HOBBY 3: ANIMATION -->
+    <section id="animation" class="section">
+        <h2 class="section-title">03 // Motion & Animation</h2>
+        <div class="grid-layout">
+            <div class="content-box">
+                <h3>Breathing Life Into Pixels</h3>
+                <p>Static graphics only tell half the story. Through 2D and 3D animations, I focus on fluid keyframing, stylized particle systems, and neon motion graphics inspired by classic synthwave and cyberpunk assets.</p>
+                <p><strong>Tools & Style:</strong> Kinetic typography, looping game-art backgrounds, VFX physics overlays.</p>
+            </div>
+            <div class="media-container">
+                <!-- Replace the src URL below with your actual local or hosted .mp4 video file path -->
+                <video class="media-placeholder" autoplay loop muted playsinline>
+                    <source src="91562-629172467.mp4" type="video/mp4">
+                    Your browser does not support the video tag.
+                </video>
+            </div>
+        </div>
+    </section>
+    <!-- BACK TO TOP BUTTON -->
+    <button class="back-to-top-btn" onclick="window.scrollTo({top: 0, behavior: 'smooth'})" aria-label="Scroll to top">
+        <span class="arrow">▲</span>
+        <span class="hud-text">TOP</span>
+    </button>
+  
+
+    <!-- FOOTER -->
+        <!-- UPDATED FOOTER WITH SOCIALS -->
+    <footer>
+        <div class="footer-content">
+            <div class="social-container">
+                <span class="social-header">// CONNECT_NETWORK</span>
+                <div class="social-links">
+                    <!-- Replace the # links with your actual URLs -->
+                    <a href="#" target="_blank" class="social-item">
+                        <span class="bracket">[</span> Discord <span class="bracket">]</span>
+                    </a>
+                    <a href="#" target="_blank" class="social-item">
+                        <span class="bracket">[</span> GitHub <span class="bracket">]</span>
+                    </a>
+                    <a href="#" target="_blank" class="social-item">
+                        <span class="bracket">[</span> YouTube <span class="bracket">]</span>
+                    </a>
+                    <a href="#" target="_blank" class="social-item">
+                        <span class="bracket">[</span> Instagram <span class="bracket">]</span>
+                    </a>
+                </div>
+            </div>
+            <p class="copyright">&copy; 2026 Nexus Portfolio. Built for VS Code. All Rights Reserved.</p>
+        </div>
+    </footer>
+
+</body>
+</html>
